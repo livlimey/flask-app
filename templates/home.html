@@ -1,0 +1,169 @@
+{% extends "master.html" %}
+{% block main_content %}
+
+<!-- Hero Section -->
+<section class="hero-section position-relative mb-5" style="padding:50px;">
+  <!-- Hero Image wrapper -->
+  <div class="hero-img-wrapper position-absolute top-0 start-0 w-100 h-100 overflow-hidden">
+    <img style="border-radius: 30px;"
+      src="https://static.nike.com/a/images/f_auto,cs_srgb/w_1920,c_limit/5c87fa8e-709a-4840-ab2b-6312427f2320/image.jpg"
+      alt="Hero Banner" class="hero-img position-absolute top-50 start-50 translate-middle" />
+  </div>
+
+  <!-- Overlay content -->
+  <div
+    class="hero-overlay position-relative d-flex flex-column justify-content-center align-items-center text-center text-white">
+    <h1 class="display-4 fw-bold">Welcome to Max Shop</h1>
+    <p class="lead mb-4">Discover amazing products with unbeatable prices!</p>
+    <a href="#products" class="btn btn-light btn-lg rounded-pill shadow-sm">Shop Now</a>
+  </div>
+</section>
+
+{% if error %}
+<center>
+  <h3 class="text-danger">{{ error }}</h3>
+</center>
+{% endif %}
+
+<!-- Products Grid -->
+<div class="row" id="products">
+  <div class="col-lg-3 col-md-4 col-sm-6 mb-4" v-for="item in products" :key="item.id">
+    <div class="product-card p-3 h-100 d-flex flex-column position-relative">
+      <span class="badge pro-cat">[[ item.category ]]</span>
+      <img :src="'/static/uploads/' + item.image" :alt="item.name" class="product-image my-2" />
+      <div class="product-card-body flex-grow-1 d-flex flex-column justify-content-between">
+        <div>
+          <div class="product-card-title product-title fw-bold text-success">[[ item.name ]]</div>
+          <a :href="'/detail/' + item.id" class="see-more">
+            See More
+          </a>
+        </div>
+
+        <div class="product-card-footer mt-2">
+          <span class="product-card-price text-danger fw-bold">$[[ item.price ]]</span>
+        </div>
+
+        <button @click="addToCart(item)" class="btn btn-success btn-sm mt-3 w-100">
+          Add to Cart 🛒
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Custom Styles -->
+<style>
+  /* Hero section */
+  .hero-section {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    height: 350px;
+  }
+
+  /* Hero image wrapper */
+  .hero-img-wrapper {
+    z-index: 1;
+  }
+
+  /* Hero image itself */
+  .hero-img {
+    min-width: 100%;
+    min-height: 100%;
+    object-fit: cover;
+    /* Crop without stretching */
+    object-position: center;
+  }
+
+  /* Overlay content */
+  .hero-overlay {
+    position: relative;
+    z-index: 2;
+    background: rgba(0, 128, 0, 0.55);
+    /* green overlay */
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .hero-overlay h1,
+  .hero-overlay p {
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Product card */
+  .product-card {
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  }
+
+  /* Badge */
+  .pro-cat {
+    background: #28a745;
+    color: white;
+    padding: 4px 10px;
+    font-size: 0.75rem;
+    border-radius: 20px;
+    font-weight: 600;
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  }
+
+  /* Product image */
+  .product-image {
+    max-height: 180px;
+    width: auto;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+  }
+
+  .product-card:hover .product-image {
+    transform: scale(1.05);
+  }
+
+  /* Links */
+  .see-more {
+    text-decoration: underline;
+    color: #155724;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+
+  .see-more:hover {
+    color: #0b2e13;
+  }
+
+  /* Price & Button */
+  .product-card-price {
+    font-size: 1.1rem;
+  }
+
+  .btn-success {
+    border-radius: 25px;
+    transition: all 0.3s ease;
+  }
+
+  .btn-success:hover {
+    background-color: #1b5e20;
+    transform: scale(1.03);
+  }
+</style>
+
+{% endblock %}

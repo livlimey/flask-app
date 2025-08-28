@@ -1,0 +1,114 @@
+{% extends "master.html" %}
+
+{% block main_content %}
+<form method="POST" action="/checkout" id="checkoutForm">
+    <div class="container mt-5">
+        <h2 class="mb-4 text-dark">Checkout</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div>
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        <div class="row">
+            <!-- Billing Form -->
+            <div class="col-md-8">
+                <div class="card shadow-sm rounded mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title mb-3">Billing Details</h5>
+
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Full Name</label>
+                            <input name="name" type="text" class="form-control" id="name" placeholder="Your full name"
+                                required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">Phone <small
+                                    class="text-muted">(Optional)</small></label>
+                            <input name="phone" type="text" class="form-control" id="phone"
+                                placeholder="e.g. +1 234 567 890">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input name="email" type="email" class="form-control" id="email"
+                                placeholder="you@example.com" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="address" class="form-label">Address</label>
+                            <input name="address" type="text" class="form-control" id="address"
+                                placeholder="123 Main St" required>
+                        </div>
+
+                        <!-- Hidden input to hold cart JSON -->
+                        <input type="hidden" name="cart_data" id="cart_data">
+
+                        <button class="btn btn-success btn-lg w-100 mt-3" type="submit">
+                            <i class="fas fa-check-circle me-1"></i> Place Order
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cart Summary -->
+            <div class="col-md-4">
+                <div class="card shadow-sm rounded">
+                    <div class="card-body">
+                        <h5 class="card-title mb-3">Order Summary</h5>
+                        <ul class="list-group list-group-flush">
+                            <li v-for="(item, index) in cart_list" :key="index"
+                                class="list-group-item d-flex justify-content-between align-items-center">
+                                <div class="text-truncate" style="max-width: 120px;">
+                                    [[ item.title ]]
+                                </div>
+                                <span class="text-muted">[[ item.qty ]] × $[[ item.price ]] = $[[ (item.qty *
+                                    item.price).toFixed(2) ]]</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Total</span>
+                                <strong>$[[ subtotal ]]</strong>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<!-- SweetAlert2 -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        {% if order_success %}
+        localStorage.removeItem('cart');
+        Swal.fire({
+            icon: 'success',
+            title: 'Order Placed!',
+            text: 'Invoice sent to your email and Telegram.',
+            confirmButtonText: 'Go to Home'
+        }).then(() => {
+            window.location.href = '/home';
+        });
+        {% endif %}
+    });
+</script>
+
+<style>
+    /* Optional: truncate long item titles in summary */
+    .list-group-item .text-truncate {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+</style>
+{% endblock %}
